@@ -9,7 +9,7 @@ const AboutMe = () => {
             <p>
               Hello! My name is Rosuello, but you can call me Ross.
               <br />
-              I'm a full-stack developer.
+              I'm a full-stack developer, specializing in Javascript and Java.
             </p>
           </div>
           <div className="h-auto w-96 self-end">
