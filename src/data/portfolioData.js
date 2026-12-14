@@ -58,6 +58,7 @@ export const PROFILE = {
   email: "rosue143@gmail.com",
   linkedin: "https://www.linkedin.com/in/rosuello-vincent-legaspi-0ba638149/",
   github: "https://github.com/rossybellsxc",
+  avatarUrl: "https://github.com/rossybellsxc.png",
 };
 
 export const ORIGIN = {

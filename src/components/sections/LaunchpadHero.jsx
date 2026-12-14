@@ -1,10 +1,10 @@
-import React from "react";
+import React, { useState } from "react";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa";
 import { HiOutlineArrowDown, HiOutlineLocationMarker, HiOutlineMail } from "react-icons/hi";
-import profilePic from "../../assets/profilepic.jpg";
 import { PROFILE } from "../../data/portfolioData";
 
 const LaunchpadHero = () => {
+  const [avatarFailed, setAvatarFailed] = useState(false);
   return (
     <section
       id="launchpad"
@@ -133,12 +133,24 @@ const LaunchpadHero = () => {
               </div>
 
               {/* Portrait image */}
-              <div className="relative h-56 w-56 overflow-hidden rounded-full border-2 border-cyan-400/60 bg-space-900 shadow-glow-cyan sm:h-64 sm:w-64">
-                <img
-                  src={profilePic}
-                  alt="Rosuello Vincent Legaspi portrait"
-                  className="h-full w-full object-cover object-center"
-                />
+              <div className="relative flex h-56 w-56 items-center justify-center overflow-hidden rounded-full border-2 border-cyan-400/60 bg-space-900 shadow-glow-cyan sm:h-64 sm:w-64">
+                {!avatarFailed && PROFILE.avatarUrl ? (
+                  <img
+                    src={PROFILE.avatarUrl}
+                    alt="Rosuello Vincent Legaspi portrait"
+                    onError={() => setAvatarFailed(true)}
+                    className="h-full w-full object-cover object-center"
+                  />
+                ) : (
+                  <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-space-800 via-space-900 to-indigo-950 text-center">
+                    <span className="font-display text-5xl font-bold tracking-wider text-cyan-300">
+                      RV
+                    </span>
+                    <span className="mt-1 font-mono text-[11px] uppercase tracking-widest text-slate-400">
+                      {PROFILE.nickname}
+                    </span>
+                  </div>
+                )}
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 rounded-full ring-1 ring-inset ring-white/15"
