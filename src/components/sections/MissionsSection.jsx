@@ -26,7 +26,13 @@ const MissionsSection = () => {
                   <span className="font-mono text-xs text-amber-300">
                     {mission.code}
                   </span>
-                  <span className="rounded-full border border-amber-400/30 bg-amber-400/10 px-2.5 py-0.5 font-mono text-[11px] text-amber-200">
+                  <span
+                    className={`rounded-full border px-2.5 py-0.5 font-mono text-[11px] ${
+                      mission.status === "Live Mission"
+                        ? "border-emerald-400/35 bg-emerald-400/10 text-emerald-300"
+                        : "border-amber-400/30 bg-amber-400/10 text-amber-200"
+                    }`}
+                  >
                     {mission.status}
                   </span>
                 </div>
@@ -63,15 +69,21 @@ const MissionsSection = () => {
                     Source
                   </a>
                 )}
-                {mission.liveUrl && (
-                  <a
-                    href={mission.liveUrl}
-                    className="inline-flex items-center gap-1.5 font-mono text-xs text-slate-300 transition hover:text-cyan-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
-                  >
-                    <HiOutlineExternalLink className="text-sm" />
-                    Preview
-                  </a>
-                )}
+                {mission.liveUrl && (() => {
+                  const isExternal = mission.liveUrl.startsWith("http");
+                  return (
+                    <a
+                      href={mission.liveUrl}
+                      {...(isExternal
+                        ? { target: "_blank", rel: "noopener noreferrer" }
+                        : {})}
+                      className="inline-flex items-center gap-1.5 font-mono text-xs text-cyan-300 transition hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                    >
+                      <HiOutlineExternalLink className="text-sm" />
+                      {isExternal ? "Live App" : "Preview"}
+                    </a>
+                  );
+                })()}
               </div>
             </article>
           ))}

@@ -227,15 +227,15 @@ export const VERIFIED_ASSESSMENTS = [
 
 export const MISSIONS = [
   {
-    id: "ai-rag-suite",
+    id: "tarafit-ai-fitness",
     code: "MSN-01",
-    status: "R&D Focus",
-    title: "Enterprise RAG & LLM Integration Lab",
+    status: "Live Mission",
+    title: "TaraFit — AI Fitness & Calorie Tracker",
     description:
-      "Exploring Retrieval-Augmented Generation pipelines, document chunking, and context-aware AI assistants backed by Python and Node.js services.",
-    tech: ["Python", "RAG", "Node.js", "TypeScript", "LLMs"],
-    repoUrl: "https://github.com/rossybellsxc",
-    liveUrl: null,
+      "AI-powered fitness tracking app leveraging AI vision to scan and estimate meal calories directly from photo uploads or live camera capture.",
+    tech: ["AI Vision", "Full-Stack", "React", "TypeScript", "Python", "LLM", "RAG", "Vercel"],
+    repoUrl: null,
+    liveUrl: "https://tarafit-fitness-app.vercel.app/",
   },
   {
     id: "ai-browser-ext",
