@@ -255,7 +255,7 @@ export const MISSIONS = [
     description:
       "This scroll-driven cosmic portfolio where visitors pilot a spacecraft through my engineering origin, career trajectory, ship systems, and R&D missions.",
     tech: ["React 18", "Vite", "Tailwind CSS", "SVG Telemetry"],
-    repoUrl: "https://github.com/rossybellsxc/portfolio",
+    repoUrl: "https://github.com/rossybellsxc/ros-legaspi-portfolio",
     liveUrl: "#launchpad",
   },
 ];
